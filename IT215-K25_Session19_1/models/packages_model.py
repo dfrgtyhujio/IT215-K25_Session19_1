@@ -1,0 +1,17 @@
+from sqlalchemy import Column, Float, Integer, String,  ForeignKey
+from sqlalchemy.orm import relationship
+
+from database import Base
+
+class PackageModel(Base):
+    __tablename__ = "packages"
+
+    id = Column(Integer, primary_key=True, index=True)
+    package_code = Column(String(255), unique=True, nullable=False)
+    weight = Column(Float, nullable=False)
+
+    warehouse_id = Column(Integer,ForeignKey("warehouses.id"),nullable=False)
+
+    warehouse = relationship("WarehouseModel",back_populates="packages")
+
+    waybill = relationship("WaybillModel",back_populates="package",uselist=False)
